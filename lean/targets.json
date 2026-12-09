@@ -24,6 +24,30 @@
           "value": "这一情形判定七维复空间上的极端测量能否同时拥有两个秩为三和六个秩为二的效应算子。"
         }
       },
+      "review": {
+        "boundary_cases": "An empty family fails identity normalization in dimension seven. A zero effect can be deleted or added without changing extremality or the recorded ranks because a PSD midpoint decomposition of zero is trivial. Rank-one effects are allowed and omitted from the recorded vector.",
+        "correspondence": {
+          "conclusion": "The filtered multiset differs from the fixed multiset of two threes and six twos for every such family. One extreme realization has the opposite equality and refutes this universal exclusion.",
+          "correspondence": "An orthonormal basis identifies the paper’s seven-dimensional complex Hilbert space with complex coordinate space, and enumeration gives Fin n. PosSemidef and the finite identity sum recover the paper’s axioms. Filtering commutes with reordering and implements omission of rank-one effects after zero effects are disregarded.",
+          "definitions": "Section 2 p. 2 defines POVMs by positivity and identity normalization, and extremality by midpoint decompositions. Section 3 p. 4 before Theorem 2 records rank multiplicities, with rank-one outcomes omitted.",
+          "hypotheses": "Take any finite count and a family of complex seven-by-seven effects. The exclusion assumes the family is a POVM and satisfies midpoint extremality. All decomposition families have the same labels and satisfy the POVM axioms independently.",
+          "reviewer": "site-review-idV7gijdlrndRDBB3M-HSI9tdXPlkFO_aFtB4NwVGY8",
+          "scope": "The frozen target is the single dimension-seven case left open in v1. The dimension-five and dimension-six cases and the general sufficiency question have separate source coordinates. The registered later TrureTuring result supplies a counterexample for this one target.",
+          "source_statement": "Haapasalo and Pellonpää, arXiv:1809.09935v1, §4 p. 6, call the vector with two ranks three and six ranks two the new problematic case in dimension seven. The frozen question asks whether this case is impossible."
+        },
+        "dependencies": "Target.lean uses Mathlib’s complex matrices, PosSemidef, matrix identity and rank, finite sums and multisets. No packing hypothesis or earlier classification theorem occurs in the target. The later fixed Lean declaration is separate proof evidence.",
+        "domains": "Outcome counts range over natural numbers and labels are Fin n. Matrices have complex entries and seven row and column indices. Rank is a natural number and the rank multiset is unordered.",
+        "evidence": {
+          "audit_sha256": "cf3f3de19db388cd9d8685c6258cc24f445437ab2b8eca8271e3cfa83eea0d2f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9aa5dbb7c355c7f8797c4c12d1854c525db3ac0855170d3528a990abfd1b0719"
+        },
+        "nonvacuity": "The one-outcome identity POVM is extreme, since both normalized one-outcome factors must be the identity. The specified ranks meet the paper’s necessary size tests with total rank 18, squared sum 42, and maximum pair sum 6. Those tests leave the case undecided.",
+        "preparer": "site-publication-0332457ebd452148e2ceb7112d381d217af7dc44",
+        "reviewer": "site-review-idV7gijdlrndRDBB3M-HSI9tdXPlkFO_aFtB4NwVGY8",
+        "source_sha256": "88089e85d02ba86116dddeb538af8ed039b6f012cb3f0222712bc7f3f746467a",
+        "target_digest": "085768fe3469159b721886fbef769f0ed390b7d79a0b033b3ff908ddf856a7e1"
+      },
       "source": {
         "authors": [
           "Erkka Haapasalo",
@@ -35,7 +59,7 @@
         "revision": "0332457ebd452148e2ceb7112d381d217af7dc44",
         "sha256": "88089e85d02ba86116dddeb538af8ed039b6f012cb3f0222712bc7f3f746467a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "085768fe3469159b721886fbef769f0ed390b7d79a0b033b3ff908ddf856a7e1"
     }
   }
