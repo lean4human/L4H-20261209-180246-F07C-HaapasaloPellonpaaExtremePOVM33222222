@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180246-F07C-HaapasaloPellonpaaExtremePOVM33222222",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is it impossible for an extreme positive operator-valued measure (POVM) with finitely many outcomes on $\\mathbb C^7$ to have the rank vector $(3_2,2_6)_7$? A POVM realizes this vector if exactly two effects have rank $3$, exactly six effects have rank $2$, and all other effects have rank at most $1$. A single extreme POVM realizing the vector refutes the proposed exclusion.",
+          "title": "The rank vector (3₂, 2₆)₇ of an extreme POVM (Haapasalo–Pellonpää)",
+          "value": "This case determines whether two rank-three and six rank-two effects can coexist in an extreme measurement on a seven-dimensional complex space."
+        },
+        "zh": {
+          "statement": "在 $\\mathbb C^7$ 上，是否不存在秩向量为 $(3_2,2_6)_7$ 的有限结果极端正算子值测量（POVM）？实现这个秩向量，指恰有两个秩为 $3$ 的效应算子、六个秩为 $2$ 的效应算子，其余效应算子的秩至多为 $1$。只要有一个极端 POVM 实现该向量，就能否证这个全称命题。",
+          "title": "Haapasalo–Pellonpää 的七维极端 POVM 秩向量 (3₂, 2₆)₇ 问题",
+          "value": "这一情形判定七维复空间上的极端测量能否同时拥有两个秩为三和六个秩为二的效应算子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Erkka Haapasalo",
+          "Juha-Pekka Pellonpää"
+        ],
+        "locator": "arXiv:1809.09935v1, §4, p. 6, last sentence of the d = 7 paragraph. §2, p. 2 defines finite POVMs and midpoint extremality. §3, p. 4, paragraph immediately before Theorem 2, gives the rank-vector convention.",
+        "path": "README.md",
+        "prior_credit": "Haapasalo and Pellonpää identify this seven-dimensional case as unresolved in §4 of v1. The TrureTuring project gives a Lean-certified eight-outcome extreme POVM realizing the vector. The fixed result refutes the universal exclusion.",
+        "revision": "0332457ebd452148e2ceb7112d381d217af7dc44",
+        "sha256": "88089e85d02ba86116dddeb538af8ed039b6f012cb3f0222712bc7f3f746467a"
+      },
+      "state": "preparing",
+      "target_digest": "085768fe3469159b721886fbef769f0ed390b7d79a0b033b3ff908ddf856a7e1"
+    }
+  }
 }
