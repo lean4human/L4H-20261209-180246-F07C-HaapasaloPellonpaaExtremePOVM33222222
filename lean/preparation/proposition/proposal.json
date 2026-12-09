@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "with finitely many outcomes on $\\mathbb C^7$",
+      "id": "finite-complex-domain",
+      "lean_fragment": "∀ (n : ℕ) (M : Fin n → Matrix (Fin 7) (Fin 7) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $M_j$ is a positive semidefinite complex $7\\times7$ matrix and $\\sum_{j=1}^N M_j=I_7$.",
+      "id": "povm-axioms",
+      "lean_fragment": "(∀ j, (M j).PosSemidef) ∧ ∑ j, M j = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Extremality means that for every pair of POVMs $A,B$ on the same space with the same outcome labels, the identities\n$$\nM_j=\\tfrac12(A_j+B_j)\\qquad (1\\le j\\le N)\n$$\nimply $A=B=M$.",
+      "id": "midpoint-extremality",
+      "lean_fragment": "IsPOVM M ∧\n    ∀ A B : Fin n → Matrix (Fin 7) (Fin 7) ℂ,\n      IsPOVM A → IsPOVM B →\n      (∀ j, M j = (1 / 2 : ℂ) • (A j + B j)) → A = M ∧ B = M",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rank vector records multiplicities and omits rank-one effects. The Lean multiset retains ranks at least two.",
+      "id": "rank-cutoff",
+      "lean_fragment": "(Finset.univ.val.map (fun j => (M j).rank)).filter (fun r => 2 ≤ r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A POVM realizes this vector if exactly two effects have rank $3$, exactly six effects have rank $2$, and all other effects have rank at most $1$.",
+      "id": "specified-multiplicities",
+      "lean_fragment": "bigRanks M ≠ ({3, 3, 2, 2, 2, 2, 2, 2} : Multiset ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A single extreme POVM realizing the vector refutes the proposed exclusion.",
+      "id": "universal-exclusion",
+      "lean_fragment": "∀ (n : ℕ) (M : Fin n → Matrix (Fin 7) (Fin 7) ℂ),\n    IsPOVM M → IsExtreme M →\n      bigRanks M ≠ ({3, 3, 2, 2, 2, 2, 2, 2} : Multiset ℕ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0332457ebd452148e2ceb7112d381d217af7dc44",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target gives an exact yes-or-no proposition for the open case. It records effect ranks of at least two with multiplicity for any finite outcome count, so one extreme realization discharges the question by refuting the exclusion.",
+      "credit": "Erkka Haapasalo and Juha-Pekka Pellonpää identified this case in their 2018 preprint. The later fixed TrureTuring declaration gives an eight-outcome counterexample to the universal exclusion.",
+      "motivation": "The ranks of a measurement’s effects help describe the resources needed to realize it. This case asks whether two rank-three and six rank-two effects can coexist in one extreme measurement in complex dimension seven.",
+      "statement": "Is it impossible for an extreme positive operator-valued measure (POVM) with finitely many outcomes on $\\mathbb C^7$ to have the rank vector $(3_2,2_6)_7$? A POVM realizes this vector if exactly two effects have rank $3$, exactly six effects have rank $2$, and all other effects have rank at most $1$. A single extreme POVM realizing the vector refutes the proposed exclusion.",
+      "title": "The rank vector (3₂, 2₆)₇ of an extreme POVM (Haapasalo–Pellonpää)"
+    },
+    "zh": {
+      "contribution": "Lean 目标将这一情形写成针对任意有限结果数的全称排除命题。它保留所有至少为二的秩及其重数，因此一个实现指定秩向量的极端测量就能否证该命题。",
+      "credit": "Erkka Haapasalo 和 Juha-Pekka Pellonpää 在 2018 年预印本中指出这一开放情形。TrureTuring 后来的固定 Lean 声明给出了一个有八个结果的反例。",
+      "motivation": "效应的秩反映了实现极端量子测量所需的资源。本题问七维复空间上的一个极端测量能否同时具有两个秩为三和六个秩为二的效应。",
+      "statement": "在 $\\mathbb C^7$ 上，是否不存在秩向量为 $(3_2,2_6)_7$ 的有限结果极端正算子值测量（POVM）？实现这个秩向量，指恰有两个秩为 $3$ 的效应算子、六个秩为 $2$ 的效应算子，其余效应算子的秩至多为 $1$。只要有一个极端 POVM 实现该向量，就能否证这个全称命题。",
+      "title": "Haapasalo–Pellonpää 的七维极端 POVM 秩向量 (3₂, 2₆)₇ 问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-180246-F07C-HaapasaloPellonpaaExtremePOVM33222222",
+  "review_scope": {
+    "boundary_cases": "An empty family fails identity normalization in dimension seven. A zero effect can be deleted or added without changing extremality or the recorded ranks because a PSD midpoint decomposition of zero is trivial. Rank-one effects are allowed and omitted from the recorded vector.",
+    "correspondence": {
+      "conclusion": "The filtered multiset differs from the fixed multiset of two threes and six twos for every such family. One extreme realization has the opposite equality and refutes this universal exclusion.",
+      "correspondence": "An orthonormal basis identifies the paper’s seven-dimensional complex Hilbert space with complex coordinate space, and enumeration gives Fin n. PosSemidef and the finite identity sum recover the paper’s axioms. Filtering commutes with reordering and implements omission of rank-one effects after zero effects are disregarded.",
+      "definitions": "Section 2 p. 2 defines POVMs by positivity and identity normalization, and extremality by midpoint decompositions. Section 3 p. 4 before Theorem 2 records rank multiplicities, with rank-one outcomes omitted.",
+      "hypotheses": "Take any finite count and a family of complex seven-by-seven effects. The exclusion assumes the family is a POVM and satisfies midpoint extremality. All decomposition families have the same labels and satisfy the POVM axioms independently.",
+      "reviewer": "site-review-idV7gijdlrndRDBB3M-HSI9tdXPlkFO_aFtB4NwVGY8",
+      "scope": "The frozen target is the single dimension-seven case left open in v1. The dimension-five and dimension-six cases and the general sufficiency question have separate source coordinates. The registered later TrureTuring result supplies a counterexample for this one target.",
+      "source_statement": "Haapasalo and Pellonpää, arXiv:1809.09935v1, §4 p. 6, call the vector with two ranks three and six ranks two the new problematic case in dimension seven. The frozen question asks whether this case is impossible."
+    },
+    "dependencies": "Target.lean uses Mathlib’s complex matrices, PosSemidef, matrix identity and rank, finite sums and multisets. No packing hypothesis or earlier classification theorem occurs in the target. The later fixed Lean declaration is separate proof evidence.",
+    "domains": "Outcome counts range over natural numbers and labels are Fin n. Matrices have complex entries and seven row and column indices. Rank is a natural number and the rank multiset is unordered.",
+    "nonvacuity": "The one-outcome identity POVM is extreme, since both normalized one-outcome factors must be the identity. The specified ranks meet the paper’s necessary size tests with total rank 18, squared sum 42, and maximum pair sum 6. Those tests leave the case undecided.",
+    "preparer": "site-publication-0332457ebd452148e2ceb7112d381d217af7dc44",
+    "reviewer": "site-review-idV7gijdlrndRDBB3M-HSI9tdXPlkFO_aFtB4NwVGY8",
+    "source_sha256": "88089e85d02ba86116dddeb538af8ed039b6f012cb3f0222712bc7f3f746467a",
+    "target_digest": "085768fe3469159b721886fbef769f0ed390b7d79a0b033b3ff908ddf856a7e1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Erkka Haapasalo",
+      "Juha-Pekka Pellonpää"
+    ],
+    "locator": "arXiv:1809.09935v1, §4, p. 6, last sentence of the d = 7 paragraph. §2, p. 2 defines finite POVMs and midpoint extremality. §3, p. 4, paragraph immediately before Theorem 2, gives the rank-vector convention.",
+    "path": "README.md",
+    "prior_credit": "Haapasalo and Pellonpää identify this seven-dimensional case as unresolved in §4 of v1. The TrureTuring project gives a Lean-certified eight-outcome extreme POVM realizing the vector. The fixed result refutes the universal exclusion.",
+    "revision": "0332457ebd452148e2ceb7112d381d217af7dc44",
+    "sha256": "88089e85d02ba86116dddeb538af8ed039b6f012cb3f0222712bc7f3f746467a"
+  },
+  "source_digest": "88089e85d02ba86116dddeb538af8ed039b6f012cb3f0222712bc7f3f746467a",
+  "sources": {
+    "README.md": {
+      "sha256": "88089e85d02ba86116dddeb538af8ed039b6f012cb3f0222712bc7f3f746467a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\n\n/-- A finite POVM has positive semidefinite effects summing to the identity. -/\ndef HaapasaloPellonpaaPOVM.IsPOVM {d : ℕ} {Ω : Type} [Fintype Ω]\n    (M : Ω → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ j, (M j).PosSemidef) ∧ ∑ j, M j = 1\n\nopen HaapasaloPellonpaaPOVM\n\n/-- Extremality in the convex set of POVMs with the same outcome labels. -/\ndef HaapasaloPellonpaaPOVM.IsExtreme {n : ℕ}\n    (M : Fin n → Matrix (Fin 7) (Fin 7) ℂ) : Prop :=\n  IsPOVM M ∧\n    ∀ A B : Fin n → Matrix (Fin 7) (Fin 7) ℂ,\n      IsPOVM A → IsPOVM B →\n      (∀ j, M j = (1 / 2 : ℂ) • (A j + B j)) → A = M ∧ B = M\n\n/-- The multiset of effect ranks of at least two. -/\nnoncomputable def HaapasaloPellonpaaPOVM.bigRanks {n : ℕ}\n    (M : Fin n → Matrix (Fin 7) (Fin 7) ℂ) : Multiset ℕ :=\n  (Finset.univ.val.map (fun j => (M j).rank)).filter (fun r => 2 ≤ r)\n\n/-- The proposed exclusion of the rank vector (3₂, 2₆)₇. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (M : Fin n → Matrix (Fin 7) (Fin 7) ℂ),\n    IsPOVM M → IsExtreme M →\n      bigRanks M ≠ ({3, 3, 2, 2, 2, 2, 2, 2} : Multiset ℕ)\n",
+    "state": "preparing",
+    "target_digest": "085768fe3469159b721886fbef769f0ed390b7d79a0b033b3ff908ddf856a7e1"
+  },
+  "target_id": "proposition"
+}
