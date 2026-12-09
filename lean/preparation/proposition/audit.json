@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n equal to zero the empty sum is the zero matrix, whereas the identity in dimension seven is nonzero. The positive counts therefore have the same scope as the paper.",
+      "clause": "finite-complex-domain",
+      "conclusion": "The quantified families are exactly those to which the exclusion is applied after the POVM and extremality hypotheses have been supplied.",
+      "definitions": "An orthonormal basis represents operators on the paper’s complex Hilbert space by complex seven-by-seven matrices. A finite outcome set can be enumerated by Fin n.",
+      "dependencies": "This representation uses the paper’s choice of an orthonormal basis in §2 and the identification of finite labels with Fin n. It makes no packing assumption.",
+      "hypotheses": "The dimension and finite outcome type are fixed by the matrix and domain types. Positivity, normalization and extremality are the implications that follow this binder.",
+      "nonvacuity": "The domain contains the one-label family with identity as its sole effect. It is a normalized POVM, and normalization forces every one-label midpoint factor to agree with it.",
+      "quantifiers": "The universal count n ranges over all natural numbers and M over all families with n labeled outcomes. Section 4 fixes the Hilbert-space dimension at seven.",
+      "scope_and_credit": "The dimension-seven restriction belongs to the final sentence of the d = 7 paragraph in §4 of Haapasalo and Pellonpää’s v1 preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive semidefiniteness allows zero effects, and a zero effect has no contribution to the identity sum. The empty family cannot be normalized in dimension seven.",
+      "clause": "povm-axioms",
+      "conclusion": "The definition identifies the admissible families before extremality and the rank exclusion are considered. The rank condition remains a separate conclusion.",
+      "definitions": "Matrix.PosSemidef represents positive operators in the chosen orthonormal basis, and the matrix numeral one is the identity of the same dimension.",
+      "dependencies": "The two clauses use Mathlib’s PosSemidef predicate and the sum and identity on complex square matrices. No appeal to a dilation or a rank characterization is required.",
+      "hypotheses": "The implication invokes IsPOVM M. The two clauses of IsPOVM impose positive semidefiniteness effect by effect and normalization to the identity.",
+      "nonvacuity": "The identity is positive semidefinite and its single-term sum is the identity, so this hypothesis is satisfiable on the stated Hilbert space.",
+      "quantifiers": "Every effect indexed by the finite outcome type is positive semidefinite. The single normalization equation sums over exactly that same type.",
+      "scope_and_credit": "Section 2 p. 2 of the fixed preprint gives these two axioms for finite POVMs in any finite dimension. This target uses their dimension-seven instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a zero effect, positive semidefiniteness and an average of zero force both factor effects to be zero. Thus adding or deleting a zero label preserves the midpoint criterion.",
+      "clause": "midpoint-extremality",
+      "conclusion": "Both factors must equal M as families. The conjunction A = M and B = M is exactly the paper’s A = B = M conclusion.",
+      "definitions": "IsExtreme packages the POVM property of M and the triviality of all its midpoint decompositions. Complex scalar multiplication by one half gives the same average as the paper.",
+      "dependencies": "The paper states the midpoint criterion directly in §2 p. 2 after its dilation discussion. The Lean predicate therefore needs only the POVM axioms and matrix operations.",
+      "hypotheses": "Both factors satisfy IsPOVM. The midpoint equality is pointwise in the effects, and the dimension and label set of both factors are fixed by their types.",
+      "nonvacuity": "The decomposition with A and B both equal to M is always available for a POVM. Extremality asks whether every decomposition is this one.",
+      "quantifiers": "For every pair A and B of families with the same Fin n labels and matrix type as M, the midpoint premise must hold at every outcome before the implication applies.",
+      "scope_and_credit": "This is the midpoint definition used by Haapasalo and Pellonpää for fixed outcome labels. The later proof uses that same definition to certify the witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank one is explicitly omitted in the paper. Erasing a zero effect preserves the finite normalization and the midpoint criterion, so its omission leaves realizability invariant.",
+      "clause": "rank-cutoff",
+      "conclusion": "A rank of at least two contributes one entry for its outcome. Ranks zero and one make no contribution to the multiset.",
+      "definitions": "The filtered multiset records multiplicity and discards the order of the labels. The paper’s sorted list grouped by rank conveys the same retained multiplicities.",
+      "dependencies": "This is the rank-vector convention in §3 p. 4 before Theorem 2, combined with deletion of zero effects justified by positivity. The target does not use the rank-extension theorem as a premise.",
+      "hypotheses": "The operation applies to every finite family of matrices. In this problem the family is assumed to be a POVM before its filtered rank multiset is tested.",
+      "nonvacuity": "The fixed rank cutoff retains ranks two and three in dimension seven. Rank-one effects may occur in an extreme POVM and are intentionally invisible in this notation.",
+      "quantifiers": "The definition maps every label in the finite universe to its effect rank and retains each occurrence whose rank is at least two.",
+      "scope_and_credit": "The convention is that of the v1 preprint. The Lean implementation uses a multiset in place of explicitly ordering ranks and writing multiplicities as subscripts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fewer than eight labels cannot realize the vector. The target admits any finite count, including families with additional ranks zero or one.",
+      "clause": "specified-multiplicities",
+      "conclusion": "The unequal-multiset conclusion excludes exactly the realization prescribed by the frozen statement. Any other multiplicities make the multiset unequal.",
+      "definitions": "Equality to the displayed multiset is the positive realization predicate. Multiset equality counts repeated rank values and ignores outcome ordering.",
+      "dependencies": "Section 3 supplies the subscript convention and §4 supplies the concrete dimension and multiplicities. The Lean test needs only rank and multiset equality.",
+      "hypotheses": "The fixed dimension is seven and the relevant families are extreme finite POVMs. The target uses no additional restrictions on unrecorded outcomes.",
+      "nonvacuity": "The specified ranks sum to 18, their squares sum to 42, and the largest distinct-label pair sum is 6. The three §2 tests therefore leave the vector admissible as a candidate.",
+      "quantifiers": "A realizing family has exactly two labels at rank three and six at rank two, with no other label of rank at least two.",
+      "scope_and_credit": "The two threes and six twos are precisely the new dimension-seven case of §4 p. 6. The later fixed witness realizes both multiplicities with eight labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fixed counterexample uses eight labels. The universal statement also ranges over larger finite counts with any allowed zero or rank-one effects.",
+      "clause": "universal-exclusion",
+      "conclusion": "The paper identifies an unresolved case without choosing a truth value. The frozen target encodes the negative-existence direction, and a positive instance refutes it.",
+      "definitions": "Realization is equality to the rank multiset after filtering. The Lean conclusion is its negation, expressed by multiset inequality.",
+      "dependencies": "The original question supplies the scope and the target fixes a direction. The separate result declaration at the pinned TrureTuring revision supports the later disproof.",
+      "hypotheses": "A counterexample supplies a family that is a POVM and extreme. IsExtreme already includes IsPOVM, so its repeated occurrence adds no mathematical restriction.",
+      "nonvacuity": "The fixed TrureTuring result instantiates the universal assertion with n equal to eight and applies the POVM, extremality and exact-rank facts for its witness.",
+      "quantifiers": "The exclusion is universal over n and M, so a single n and family with the stated properties and equality suffice for the negation.",
+      "scope_and_credit": "Haapasalo and Pellonpää posed the question in v1. TrureTuring supplies the later disproof by an extreme POVM, with no claim here about other vectors or global priority.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9aa5dbb7c355c7f8797c4c12d1854c525db3ac0855170d3528a990abfd1b0719",
+  "repository": "lean4human/L4H-20261209-180246-F07C-HaapasaloPellonpaaExtremePOVM33222222",
+  "reviewer_operation": "site-review-idV7gijdlrndRDBB3M-HSI9tdXPlkFO_aFtB4NwVGY8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README preserves every component of the fixed §4 dimension-seven question when read with the definitions in §2 and the rank convention in §3. Enumerating a finite outcome set and choosing an orthonormal basis preserve positivity, normalization, midpoint decompositions and the unordered multiplicities of ranks. Zero effects leave realizability unchanged, and the empty family cannot be normalized. The six anchored clauses cover the domain, the POVM axioms, extremality, the rank cutoff, the specified multiplicities and the direction of the universal exclusion. The arXiv v1 paper identifies the case as open, and the separate later TrureTuring declaration addresses its negation.",
+  "source_digest": "88089e85d02ba86116dddeb538af8ed039b6f012cb3f0222712bc7f3f746467a",
+  "target_id": "proposition"
+}
